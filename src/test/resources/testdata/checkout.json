@@ -1,0 +1,14 @@
+{
+  "checkout": {
+    "standard": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "postalCode": "10001"
+    },
+    "alternate": {
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "postalCode": "90210"
+    }
+  }
+}
