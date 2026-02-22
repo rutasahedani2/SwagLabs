@@ -8,14 +8,8 @@ import pages.CheckoutPage;
 import pages.ProductsPage;
 import support.DriverFactory;
 import support.TestDataLoader;
+// PurchaseSteps - Step definitions for the end-to-end purchase flow.
 
-/**
- * PurchaseSteps - Step definitions for the end-to-end purchase flow.
- *
- * Rules:
- * - NO locators here (all in page objects)
- * - Delegates all browser interactions to page objects
- */
 public class PurchaseSteps {
 
     private final ProductsPage productsPage;
@@ -54,7 +48,7 @@ public class PurchaseSteps {
 
     @When("I fill checkout details with {string} customer data")
     public void iFillCheckoutDetails(String checkoutKey) {
-        JsonNode data = TestDataLoader.getCheckoutData(checkoutKey);
+       JsonNode data = TestDataLoader.getCheckoutData(checkoutKey);
         checkoutPage.fillShippingInfo(
                 data.path("firstName").asText(),
                 data.path("lastName").asText(),

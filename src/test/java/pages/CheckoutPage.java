@@ -4,12 +4,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import support.WaitUtils;
 
-/**
- * CheckoutPage - Covers both Checkout Step One (info) and Step Two (overview).
- */
+// full flow of checkout
+
 public class CheckoutPage extends BasePage {
 
-    // ── Step One Locators ─────────────────────────────────────────────────────
+    // Locators on 1st page
     private static final By FIRST_NAME_INPUT  = By.cssSelector("[data-test='firstName']");
     private static final By LAST_NAME_INPUT   = By.cssSelector("[data-test='lastName']");
     private static final By POSTAL_CODE_INPUT = By.cssSelector("[data-test='postalCode']");
@@ -17,11 +16,11 @@ public class CheckoutPage extends BasePage {
     private static final By CANCEL_BUTTON     = By.cssSelector("[data-test='cancel']");
     private static final By ERROR_MESSAGE     = By.cssSelector("[data-test='error']");
 
-    // ── Step Two Locators ─────────────────────────────────────────────────────
+    // Locators on 2nd page
     private static final By FINISH_BUTTON     = By.cssSelector("[data-test='finish']");
     private static final By SUMMARY_TOTAL     = By.cssSelector("[data-test='total-label']");
 
-    // ── Confirmation Locators ─────────────────────────────────────────────────
+    // Confirmation Locators 
     private static final By CONFIRMATION_HEADER  = By.cssSelector("[data-test='complete-header']");
     private static final By CONFIRMATION_TEXT    = By.cssSelector("[data-test='complete-text']");
 
@@ -29,7 +28,7 @@ public class CheckoutPage extends BasePage {
         super(driver);
     }
 
-    // ── Step One Actions ──────────────────────────────────────────────────────
+    // Actions on 1st page
 
     public void fillShippingInfo(String firstName, String lastName, String postalCode) {
         WaitUtils.waitForUrlContains(driver, "checkout-step-one.html");
@@ -43,14 +42,14 @@ public class CheckoutPage extends BasePage {
         WaitUtils.waitForUrlContains(driver, "checkout-step-two.html");
     }
 
-    // ── Step Two Actions ──────────────────────────────────────────────────────
+    // Actions on 2nd page
 
     public void clickFinish() {
         click(FINISH_BUTTON);
         WaitUtils.waitForUrlContains(driver, "checkout-complete.html");
     }
 
-    // ── Assertions / Getters ─────────────────────────────────────────────────
+    // Verification
 
     public boolean isOnCheckoutComplete() {
         return WaitUtils.waitForUrlContains(driver, "checkout-complete.html");

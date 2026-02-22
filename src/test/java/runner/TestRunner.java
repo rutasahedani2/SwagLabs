@@ -8,7 +8,7 @@ import org.junit.platform.suite.api.*;
 @SelectClasspathResource("features")     // scans features/ folder on classpath
 @ConfigurationParameter(
     key = "cucumber.glue",
-    value = "steps,support"              // where step defs and hooks live
+    value = "steps,support"              
 )
 @ConfigurationParameter(
     key = "cucumber.plugin",
@@ -21,5 +21,4 @@ import org.junit.platform.suite.api.*;
     value = "true"
 )
 public class TestRunner {
-    // JUnit 5 Suite - no body needed
 }

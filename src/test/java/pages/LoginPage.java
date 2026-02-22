@@ -6,8 +6,7 @@ import support.WaitUtils;
 
 public class LoginPage extends BasePage {
 
-    // ── Locators ──────────────────────────────────────────────────────────────
-    // Primary: data-test attributes (most stable, not tied to CSS/structure)
+    // Locators 
     private static final By USERNAME_INPUT  = By.id("user-name");
     private static final By PASSWORD_INPUT  = By.id("password");
     private static final By LOGIN_BUTTON    = By.id("login-button");
@@ -17,7 +16,7 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
-    // ── Actions ───────────────────────────────────────────────────────────────
+    //  Actions
 
     public void enterUsername(String username) {
         type(USERNAME_INPUT, username);
@@ -37,7 +36,7 @@ public class LoginPage extends BasePage {
         clickLogin();
     }
 
-    // ── Assertions / Getters ─────────────────────────────────────────────────
+    // verification
 
     public boolean isErrorDisplayed() {
         return isDisplayed(ERROR_MESSAGE);

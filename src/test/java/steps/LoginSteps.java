@@ -8,14 +8,7 @@ import pages.ProductsPage;
 import support.DriverFactory;
 import support.TestDataLoader;
 
-/**
- * LoginSteps - Step definitions for login scenarios.
- *
- * Rules:
- * - NO locators here (all in page objects)
- * - Delegates all browser interactions to page objects
- * - Only assertion logic lives here
- */
+// LoginSteps - Step definitions for login scenarios.
 public class LoginSteps {
 
     private final LoginPage loginPage;
@@ -28,14 +21,13 @@ public class LoginSteps {
 
     @Given("I am on the SauceDemo login page")
     public void iAmOnSauceDemo() {
-        // Navigation handled by Hooks.setUp() - just validate we're there
         Assertions.assertTrue(loginPage.getCurrentUrl().contains("saucedemo.com"),
                 "Should be on SauceDemo login page");
     }
 
     @Given("I login as a {string}")
     public void iLoginAs(String userKey) {
-        JsonNode user = TestDataLoader.getUser(userKey);
+       JsonNode user = TestDataLoader.getUser(userKey);
         String username = user.path("username").asText();
         String password = user.path("password").asText();
         loginPage.login(username, password);

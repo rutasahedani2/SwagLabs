@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    # Run smoke suite nightly at 2 AM UTC
+    # for smoke testing nightly at 2 AM UTC
     - cron: '0 2 * * *'
 
 jobs:

@@ -4,12 +4,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import support.WaitUtils;
 
-/**
- * CartPage - Encapsulates locators and actions for the shopping cart page.
- */
+
 public class CartPage extends BasePage {
 
-    // ── Locators ──────────────────────────────────────────────────────────────
+    // Locators values
     private static final By CART_ITEM_NAMES    = By.cssSelector("[data-test='inventory-item-name']");
     private static final By CHECKOUT_BUTTON    = By.cssSelector("[data-test='checkout']");
     private static final By CONTINUE_SHOPPING  = By.cssSelector("[data-test='continue-shopping']");
@@ -19,7 +17,7 @@ public class CartPage extends BasePage {
         super(driver);
     }
 
-    // ── Actions ───────────────────────────────────────────────────────────────
+    //  Actions (Click)
 
     public void proceedToCheckout() {
         click(CHECKOUT_BUTTON);
@@ -30,8 +28,8 @@ public class CartPage extends BasePage {
         click(CONTINUE_SHOPPING);
     }
 
-    // ── Assertions / Getters ─────────────────────────────────────────────────
-
+    // For verify 
+    
     public boolean isOnCartPage() {
         return WaitUtils.waitForUrlContains(driver, "cart.html");
     }
